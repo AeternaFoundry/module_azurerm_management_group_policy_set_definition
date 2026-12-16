@@ -80,7 +80,15 @@ EOT
         contains(["BuiltIn", "Custom", "NotSpecified", "Static"], v.policy_type)
       )
     ])
-    error_message = "must be one of: BuiltIn, Custom, NotSpecified, Static"
+    error_message = "must be one of: \"BuiltIn\", \"Custom\", \"NotSpecified\", \"Static\""
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.management_group_policy_set_definitions : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.management_group_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
   }
   validation {
     condition = alltrue([
@@ -170,6 +178,6 @@ EOT
     ])
     error_message = "must not be empty"
   }
-  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
